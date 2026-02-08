@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ELTV PRO++ – 3D Printing</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+/* ===== AFFICHAGE ÉCRAN ===== */
+body{
+    font-family: Arial, sans-serif;
+    margin: 10px;
+    font-size: 20px;
+}
+
+h1{
+    font-size: 30px;
+    text-align: center;
+    margin: 5px 0 8px 0;
+}
+
+label{
+    font-size: 20px;
+    font-weight: bold;
+    display: block;
+    margin-top: 4px;
+}
+
+select{
+    font-size: 20px;
+    padding: 5px;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+textarea{
+    font-size: 18px;
+    padding: 5px;
+    width: 100%;
+    min-height: 45px;
+}
+
+.section{
+    border-bottom: 1px solid #777;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    page-break-inside: avoid;
+}
+
+h3{
+    font-size: 20px;
+    margin: 0 0 2px 0;
+}
+
+.tip{
+    font-size: 16px;
+    color: #444;
+    background: #f1f5f9;
+    border-left: 4px solid #2563eb;
+    padding: 5px 6px;
+    margin-bottom: 4px;
+}
+
+.total{
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    margin-top: 10px;
+    border: 2px solid #000;
+}
+
+button{
+    font-size: 22px;
+    padding: 10px;
+    width: 100%;
+    margin-top: 10px;
+    background: #000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== PDF / IMPRESSION ===== */
+@media print{
+    body{ margin: 12mm; font-size: 18px; }
+    h1{ font-size: 26px; }
+    label{ font-size: 18px; }
+    select{ font-size: 18px; }
+    textarea{ font-size: 16px; min-height: 38px; }
+    h3{ font-size: 18px; }
+    .tip{ display:none; }
+    button{ display:none; }
+    @page{ size:A4; margin:12mm; }
+}
+</style>
+</head>
+
+<body id="content">
+
+<h1>ELTV – 3D Printing (PRO++)</h1>
+
+<label>Teacher (enseignant)</label>
+<select>
+<option>Mme MARTEL</option>
+<option>M. BLORFAN</option>
+<option>M. OZOG</option>
+</select>
+
+<label>Student (élève)</label>
+<select id="student">
+<option>ARFAOUI Adam</option>
+<option>BOUSLAH Iness</option>
+<option>CAMPAGNE Simon</option>
+<option>EBERLE Marie</option>
+<option>HANOTAUX Jean</option>
+<option>HUMILIER Etienne</option>
+<option>LEHN Axel</option>
+<option>LICHOLETOV Michael</option>
+<option>NOTTALE Louis</option>
+<option>OBERLE Alexandre</option>
+<option>TRENDEL Paul</option>
+</select>
+
+<script>
+function calc(){
+    let sum = 0;
+    document.querySelectorAll(".note").forEach(n=>{
+        sum += Number(n.value);
+    });
+    let note20 = (sum / 46 * 20).toFixed(2);
+    document.getElementById("total").innerText =
+        "NOTE FINALE : " + note20 + " / 20";
+}
+</script>
+
+<!-- ===== CRITÈRES ===== -->
+
+<div class="section">
+<h3>Phonology (prononciation)</h3>
+<div class="tip">💡 0–2 : pronunciation unclear (prononciation difficile) • 3–4 : understandable (compréhensible) • 5–6 : fluent (fluide)</div>
+<select class="note" onchange="calc()">
+<option>0</option><option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+</select>
+<textarea placeholder="Remarks (remarques)"></textarea>
+</div>
+
+<div class="section">
+<h3>Vocabulary – 3D Printing (vocabulaire)</h3>
+<div class="tip">💡 0–2 : poor vocabulary (vocabulaire pauvre) • 3–4 : basic technical terms (termes techniques basiques) • 5–6 : accurate vocabulary (vocabulaire précis)</div>
+<select class="note" onchange="calc()">
+<option>0</option><option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+</select>
+<textarea placeholder="Remarks (remarques)"></textarea>
+</div>
+
+<div class="section">
+<h3>Grammar (grammaire)</h3>
+<div class="tip">💡 0–2 : frequent errors (erreurs fréquentes) • 3–4 : minor mistakes (erreurs mineures) • 5–6 : well controlled (maîtrisée)</div>
+<select class="note" onchange="calc()">
+<option>0</option><option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+</select>
+<textarea placeholder="Remarks (remarques)"></textarea>
+</div>
+
+<div class="section">
+<h3>Word Order / Questions (ordre des mots / questions)</h3>
+<div class="tip">💡 0–2 : incorrect structure (phrases mal construites) • 3–4 : mostly correct (globalement correct) • 5–6 : natural structure (structure naturelle)</div>
+<select class="note" onchange="calc()">
+<option>0</option><option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+</select>
+<textarea placeholder="Remarks (remarques)"></textarea>
+</div>
+
+<div class="section">
+<h3>Persuasive Expressions (expressions persuasives)</h3>
+<div class="tip">💡 0–2 : not convincing (peu convaincant) • 3–4 : simple arguments (arguments simples) • 5–6 : very persuasive (très persuasif)</div>
+<select class="note" onchange="calc()">
+<option>0</option><option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+</select>
+<textarea placeholder="Remarks (remarques)"></textarea>
+</div>
+
+<div class="section">
+<h3>Assets of 3D Printing (avantages)</h3>
+<div class="tip">💡 0–2 : vague ideas (idées vagues) • 3–4 : identified advantages (avantages identifiés) • 5–6 : clear analysis (analyse claire)</div>
+<select class="note" onchange="calc()">
+<option>0</option><option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+</select>
+<textarea placeholder="Remarks (remarques)"></textarea>
+</div>
+
+<div class="section">
+<h3>3D Printing Technologies (technologies d’impression 3D)</h3>
+<div class="tip">💡 0–2 : confusion (confusions) • 3–4 : correct knowledge (connaissances correctes) • 5–6 : clear comparison (comparaison claire)</div>
+<select class="note" onchange="calc()">
+<option>0</option><option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+</select>
+<textarea placeholder="Remarks (remarques)"></textarea>
+</div>
+
+<div class="section">
+<h3>Acting (attitude / prestation orale)</h3>
+<div class="tip">💡 0–1 : hesitant posture (posture hésitante) • 2–3 : correct attitude (attitude correcte) • 4 : strong presence (présence marquée)</div>
+<select class="note" onchange="calc()">
+<option>0</option><option>1</option><option>2</option>
+<option>3</option><option>4</option>
+</select>
+<textarea placeholder="Remarks (remarques)"></textarea>
+</div>
+
+<div class="total" id="total">NOTE FINALE : 0 / 20</div>
+
+<button onclick="generatePDF()">📄 Générer le PDF</button>
+
+<script>
+function generatePDF(){
+    const student = document.getElementById("student").value;
+    html2pdf().from(document.getElementById("content"))
+    .set({
+        filename: 'ELTV_' + student + '.pdf',
+        html2canvas: { scale: 2 },
+        jsPDF: { format: 'a4', orientation: 'portrait' }
+    })
+    .save();
+}
+</script>
+
+</body>
+</html>
